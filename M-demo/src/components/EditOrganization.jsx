@@ -5,61 +5,13 @@ import AddBuildingModal from "./AddBuildingModal";
 import BuildingDetailsModal from "./BuildingDetailsModal";
 import EditBuilding from "./EditBuilding";
 import { toast } from "../context/ToastContext";
+import organizationOptions from "../data/organizationOptions.json";
 
-const COUNTRIES = [
-  "India",
-  "United States",
-  "United Kingdom",
-  "Germany",
-  "Canada",
-  "Australia",
-  "Japan",
-  "Singapore",
-  "France",
-  "Netherlands",
-  "United Arab Emirates",
-  "Sweden"
-];
-
-// All 28 States and 8 Union Territories of India
-const INDIAN_STATES = [
-  "Andhra Pradesh",
-  "Arunachal Pradesh",
-  "Assam",
-  "Bihar",
-  "Chhattisgarh",
-  "Goa",
-  "Gujarat",
-  "Haryana",
-  "Himachal Pradesh",
-  "Jharkhand",
-  "Karnataka",
-  "Kerala",
-  "Madhya Pradesh",
-  "Maharashtra",
-  "Manipur",
-  "Meghalaya",
-  "Mizoram",
-  "Nagaland",
-  "Odisha",
-  "Punjab",
-  "Rajasthan",
-  "Sikkim",
-  "Tamil Nadu",
-  "Telangana",
-  "Tripura",
-  "Uttar Pradesh",
-  "Uttarakhand",
-  "West Bengal",
-  "Andaman and Nicobar Islands",
-  "Chandigarh",
-  "Dadra and Nagar Haveli and Daman and Diu",
-  "Delhi (NCT)",
-  "Jammu and Kashmir",
-  "Ladakh",
-  "Lakshadweep",
-  "Puducherry"
-];
+const {
+  countries: COUNTRIES,
+  indianStates: INDIAN_STATES,
+  specializations: SPECIALIZATIONS
+} = organizationOptions;
 
 /**
  * EditOrganization Component
@@ -452,14 +404,9 @@ function EditOrganization({
                 className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition shadow-xs disabled:bg-slate-50 disabled:text-slate-600 disabled:border-slate-200 disabled:cursor-not-allowed"
               />
               <datalist id="specialization-suggestions">
-                <option value="Corporate" />
-                <option value="AI & Machine Learning" />
-                <option value="Cloud Infrastructure" />
-                <option value="Telecom & Cyber Systems" />
-                <option value="Enterprise Software & AI" />
-                <option value="Fintech & Banking" />
-                <option value="Healthcare & Biotech" />
-                <option value="E-Commerce & Logistics" />
+                {SPECIALIZATIONS.map((spec) => (
+                  <option key={spec} value={spec} />
+                ))}
               </datalist>
             </div>
           </div>

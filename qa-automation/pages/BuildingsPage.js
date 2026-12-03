@@ -12,7 +12,7 @@ export class BuildingsPage extends BasePage {
     // Edit Building view
     this.backButton = page.locator("button:has-text('Back to Buildings')");
     this.buildingNameInput = page.locator("form input[placeholder*='Building Name' i]");
-    this.addFloorButton = page.locator("button:has-text('add floor')");
+    this.addFloorButton = page.locator("button:has-text('Add Floor')");
     this.saveChangesButton = page.locator("button:has-text('Save Changes')");
     this.deleteBuildingButton = page.locator("button:has-text('Delete Building')");
     this.floorNameInputs = page.locator("input[placeholder*='floor' i]");

@@ -13,6 +13,7 @@ import {
   resetDatabaseToIndianSampleData,
   checkAndSyncSampleData
 } from "./sampleDataService";
+import { getBuildingsByOrg, deleteBuilding } from "./buildingService";
 
 // 4 Indian Organizations with addresses from different Indian states
 const SEED_ORGANIZATIONS = SAMPLE_DATA.map((item) => item.organization);
@@ -145,10 +146,17 @@ export const getAllOrganizations = async () => {
   }
 };
 
-export const deleteOrganization = async (orgId) => {
+export const deleteOrganization = async (orgId, orgName = "") => {
   if (!orgId) {
     throw new Error("Organization ID is required for deletion");
   }
+
+  // Delete all buildings belonging to this organization from Firestore
+  const belongingBuildings = await getBuildingsByOrg(orgId, orgName);
+  if (belongingBuildings.length > 0) {
+    await Promise.all(belongingBuildings.map((b) => deleteBuilding(b.id)));
+  }
+
   const orgDocRef = doc(db, "organizations", orgId);
   return deleteDoc(orgDocRef);
 };

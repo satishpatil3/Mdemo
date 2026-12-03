@@ -335,10 +335,11 @@ function AdminDashboard({ role = "plus" }) {
   // Handle organization deletion from Edit view
   const handleDeleteFromEdit = async (id, name) => {
     try {
-      await deleteOrganization(id);
+      await deleteOrganization(id, name);
       toast.success(`Organization "${name}" deleted`);
       handleBackToOrgs();
       loadOrgs();
+      loadBuildings();
     } catch (error) {
       toast.error("Error deleting organization: " + (error?.message || String(error)));
     }

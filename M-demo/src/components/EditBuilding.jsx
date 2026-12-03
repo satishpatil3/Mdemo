@@ -258,7 +258,7 @@ function EditBuilding({
                 <svg className="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" />
                 </svg>
-                <span>add floor</span>
+                <span>Add Floor</span>
               </button>
             ) : (
               <span className="text-sm font-bold text-slate-800">Floors Directory</span>

@@ -16,12 +16,9 @@ function ManageUsers({
 
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [localStatusFilter, setLocalStatusFilter] = useState("active");
-  const [localSearchQuery, setLocalSearchQuery] = useState("");
 
-  const statusFilter = externalStatusFilter ?? localStatusFilter;
-  const searchQuery = externalSearchQuery ?? localSearchQuery;
-  const showInternalControls = externalStatusFilter === undefined && externalSearchQuery === undefined;
+  const statusFilter = externalStatusFilter ?? "active";
+  const searchQuery = externalSearchQuery ?? "";
 
   const loadUsers = async () => {
     try {
@@ -142,26 +139,6 @@ function ManageUsers({
           </div>
 
           <div className="flex items-center gap-3">
-            {showInternalControls && (
-              <>
-                <input
-                  type="text"
-                  placeholder="Search"
-                  value={localSearchQuery}
-                  onChange={(e) => setLocalSearchQuery(e.target.value)}
-                  className="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                <select
-                  value={localStatusFilter}
-                  onChange={(e) => setLocalStatusFilter(e.target.value)}
-                  className="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-                >
-                  <option value="active">Active Users</option>
-                  <option value="archived">Archived Users</option>
-                </select>
-              </>
-            )}
-
             {onClose && (
               <button
                 type="button"
