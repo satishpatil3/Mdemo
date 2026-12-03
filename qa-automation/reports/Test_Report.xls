@@ -150,19 +150,19 @@
    </Row>
    <Row ss:Index="4">
     <Cell ss:StyleID="MetricLabel"><Data ss:Type="String">Execution Timestamp</Data></Cell>
-    <Cell ss:StyleID="MetricVal"><Data ss:Type="String">Nov 27, 2026, 4:25:25 PM</Data></Cell>
+    <Cell ss:StyleID="MetricVal"><Data ss:Type="String">Dec 3, 2026, 12:52:07 PM</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="MetricLabel"><Data ss:Type="String">Total Tests Executed</Data></Cell>
-    <Cell ss:StyleID="MetricVal"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="MetricVal"><Data ss:Type="Number">51</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="MetricLabel"><Data ss:Type="String">Passed Tests</Data></Cell>
-    <Cell ss:StyleID="MetricPassVal"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:StyleID="MetricPassVal"><Data ss:Type="Number">48</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="MetricLabel"><Data ss:Type="String">Failed Tests</Data></Cell>
-    <Cell ss:StyleID="MetricVal"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:StyleID="MetricFailVal"><Data ss:Type="Number">3</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="MetricLabel"><Data ss:Type="String">Skipped Tests</Data></Cell>
@@ -170,11 +170,11 @@
    </Row>
    <Row>
     <Cell ss:StyleID="MetricLabel"><Data ss:Type="String">Pass Rate</Data></Cell>
-    <Cell ss:StyleID="MetricPassVal"><Data ss:Type="String">100.0%</Data></Cell>
+    <Cell ss:StyleID="MetricVal"><Data ss:Type="String">94.1%</Data></Cell>
    </Row>
    <Row>
     <Cell ss:StyleID="MetricLabel"><Data ss:Type="String">Total Execution Duration</Data></Cell>
-    <Cell ss:StyleID="MetricVal"><Data ss:Type="String">142.5s</Data></Cell>
+    <Cell ss:StyleID="MetricVal"><Data ss:Type="String">300.1s</Data></Cell>
    </Row>
   </Table>
  </Worksheet>
@@ -200,12 +200,277 @@
    </Row>
    
    <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-ADDUSER-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Add User Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/add-user.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin opens modal and verifies role selection options</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.18s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-ADDUSER-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Add User Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/add-user.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Prevent adding user if email already exists in database</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">1.00s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-ADDUSER-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Add User Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/add-user.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Close Add User modal using Cancel button</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.12s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-BLDG-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Buildings Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/buildings.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Display registered buildings with facility icon and card layout</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.20s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-BLDG-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Buildings Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/buildings.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Filter buildings by Organization dropdown</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.14s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-BLDG-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Buildings Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/buildings.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Pro &amp; Admin add building inside Organization Edit view</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">11.16s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-BLDG-04</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Buildings Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/buildings.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Edit building floors directory</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">9.18s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-BLDG-05</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Buildings Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/buildings.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin deletes building without alert prompts</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">9.00s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-BLDG-06</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Buildings Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/buildings.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Browser Back button from building returns to buildings list</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.60s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-FAIL-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Intentional Failure Demo Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/failing-demo.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Verify incorrect navbar brand title (expected to fail)</Data></Cell>
+    <Cell ss:StyleID="CellFail"><Data ss:Type="String">FAILED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">8.08s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Error: expect(locator).toHaveText(expected) failed
+
+Locator:  locator(&apos;nav h1&apos;)
+Expected: &quot;WrongAppTitle&quot;
+Received: &quot;FirebaseApp&quot;
+Timeout:  5000ms
+
+Call log:
+  - Expect &quot;toHaveText&quot; locator(&apos;nav h1&apos;) with timeout 5000ms
+  - waiting for locator(&apos;nav h1&apos;)
+    14 × locator resolved to &lt;h1 class=&quot;text-2xl font-bold text-green-400 tracking-tight select-none&quot;&gt;FirebaseApp&lt;/h1&gt;
+       - unexpected value &quot;FirebaseApp&quot;</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-FAIL-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Intentional Failure Demo Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/failing-demo.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Verify incorrect empty-credentials warning toast (expected to fail)</Data></Cell>
+    <Cell ss:StyleID="CellFail"><Data ss:Type="String">FAILED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.88s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Error: expect(locator).toBeVisible() failed
+
+Locator: locator(&apos;text=Incorrect warning text&apos;).first()
+Expected: visible
+Timeout: 6000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; locator(&apos;text=Incorrect warning text&apos;).first() with timeout 6000ms
+  - waiting for locator(&apos;text=Incorrect warning text&apos;).first()</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-FAIL-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Intentional Failure Demo Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/failing-demo.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Expect card count for non-existent organization search (expected to fail)</Data></Cell>
+    <Cell ss:StyleID="CellFail"><Data ss:Type="String">FAILED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">9.02s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Error: expect(locator).toHaveCount(expected) failed
+
+Locator:  locator(&apos;div[role=\&apos;button\&apos;]:has(h3)&apos;)
+Expected: 1
+Received: 0
+Timeout:  5000ms
+
+Call log:
+  - Expect &quot;toHaveCount&quot; locator(&apos;div[role=\&apos;button\&apos;]:has(h3)&apos;) with timeout 5000ms
+  - waiting for locator(&apos;div[role=\&apos;button\&apos;]:has(h3)&apos;)
+    14 × locator resolved to 0 elements
+       - unexpected value &quot;0&quot;</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-HOME-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Home Dashboard &amp; Navbar Navigation Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/home.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Unified Navbar layout &amp; active tab underline</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.42s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-HOME-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Home Dashboard &amp; Navbar Navigation Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/home.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Metric Overview cards display accurate counts on Home</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.68s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-HOME-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Home Dashboard &amp; Navbar Navigation Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/home.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Navigate to tabs via Home metric overview cards</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.33s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-HOME-04</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Home Dashboard &amp; Navbar Navigation Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/home.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Top-right Dashboard button navigates to Home tab</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.69s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-LOGIN-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Login Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/login.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin user logs in and accesses Admin Dashboard</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.04s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-LOGIN-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Login Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/login.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Plus user logs in and accesses Plus Dashboard</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.05s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-LOGIN-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Login Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/login.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Pro user logs in and accesses Pro Dashboard</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.79s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-LOGIN-04</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Login Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/login.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Show warning toast on empty credentials</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.64s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-LOGIN-05</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Login Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/login.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Reject non-existent user with invalid credentials toast</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">1.52s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-LOGOUT-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Logout &amp; Session Guards</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/logout.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Successfully logout from Dashboard</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.28s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-LOGOUT-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Logout &amp; Session Guards</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/logout.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Protected route redirects unauthenticated user to /login</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.55s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-MANAGE-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Manage Users Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/manage-users.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">View users table with registered status badges</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.99s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-MANAGE-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Manage Users Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/manage-users.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Self-deletion guardrail prevents logged-in admin from deleting themselves</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.01s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-MANAGE-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Manage Users Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/manage-users.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Close Manage Users section using ✕ button</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.03s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
     <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-ORG-01</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Organizations Management Suite</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/organizations.spec.js</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Display sample organizations with uniform cards layout</Data></Cell>
     <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
-    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">16.07s</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.79s</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="1">
@@ -214,7 +479,7 @@
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/organizations.spec.js</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Search &amp; filter organizations dynamically</Data></Cell>
     <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
-    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">34.72s</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.88s</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="1">
@@ -223,7 +488,7 @@
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/organizations.spec.js</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin creates a new organization (Name only modal)</Data></Cell>
     <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
-    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">23.73s</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">9.62s</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="1">
@@ -232,7 +497,7 @@
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/organizations.spec.js</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Non-Admin cannot add organization</Data></Cell>
     <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
-    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">19.00s</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.27s</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="1">
@@ -241,7 +506,7 @@
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/organizations.spec.js</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Edit organization details &amp; specialization</Data></Cell>
     <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
-    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">19.86s</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">9.55s</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="1">
@@ -250,7 +515,7 @@
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/organizations.spec.js</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin deletes organization without browser alert prompts</Data></Cell>
     <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
-    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">15.80s</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">9.33s</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
    </Row>
    <Row ss:AutoFitHeight="1">
@@ -259,7 +524,169 @@
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/organizations.spec.js</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Browser Back button returns to Organizations grid</Data></Cell>
     <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
-    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">11.63s</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.87s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-RBAC-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Role-Based Access Control (RBAC) Matrix Tests</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/rbac.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Plus user view-only permissions (read-only for orgs &amp; buildings, no delete/create/edit)</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">3.58s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-RBAC-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Role-Based Access Control (RBAC) Matrix Tests</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/rbac.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Pro user edit permissions (can edit org &amp; building details, add buildings, but cannot delete)</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.62s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-RBAC-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Role-Based Access Control (RBAC) Matrix Tests</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/rbac.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin user full CRUD permissions (unrestricted access across all tabs)</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.62s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-ROLE-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Role Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/role-management.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Self-demotion guardrail prevents logged-in admin from altering own role</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">1.00s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-ROLE-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Role Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/role-management.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin successfully updates role of a registered user</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">2.94s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-ROLE-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin - Role Management Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/role-management.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Close Role Management section using ✕ button</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">2.99s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-VIEWS-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Dashboard - Role Views Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/role-views.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Admin Dashboard displays Admin badge in Navbar and administrative features</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.79s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-VIEWS-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Dashboard - Role Views Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/role-views.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Plus Dashboard displays Plus badge in Navbar and clean Home metrics</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.99s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-VIEWS-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Dashboard - Role Views Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/role-views.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Pro Dashboard displays Pro badge in Navbar and clean Home metrics</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.02s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-SIGNUP-01</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Signup Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/signup.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Show warning if email or password is empty</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.64s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-SIGNUP-02</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Signup Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/signup.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Show warning if password is less than 6 characters</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.64s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-SIGNUP-03</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Signup Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/signup.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Inform user and redirect to login if account is already registered</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">2.48s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-SIGNUP-04</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Authentication - Signup Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/signup.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Click &apos;Login&apos; link navigates to /login page</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">0.60s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-AUTO</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">End-to-End User Lifecycle Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/user-lifecycle.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Step 1: Brand new user signs up on /signup</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.17s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-AUTO</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">End-to-End User Lifecycle Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/user-lifecycle.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Step 2: New user logs in and verifies default Plus Dashboard</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">5.67s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-AUTO</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">End-to-End User Lifecycle Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/user-lifecycle.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Step 3: Admin logs in and upgrades new user role to PRO</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">8.39s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-AUTO</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">End-to-End User Lifecycle Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/user-lifecycle.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Step 4: User logs in again and verifies upgraded Pro Dashboard access</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">6.71s</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
+   </Row>
+   <Row ss:AutoFitHeight="1">
+    <Cell ss:StyleID="CellBoldCenter"><Data ss:Type="String">TC-AUTO</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">End-to-End User Lifecycle Suite</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">tests/user-lifecycle.spec.js</Data></Cell>
+    <Cell ss:StyleID="CellNormal"><Data ss:Type="String">Step 5: Admin logs in, deletes the user, and verifies removal</Data></Cell>
+    <Cell ss:StyleID="CellPass"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:StyleID="CellCenter"><Data ss:Type="String">7.66s</Data></Cell>
     <Cell ss:StyleID="CellNormal"><Data ss:Type="String">None</Data></Cell>
    </Row>
   </Table>

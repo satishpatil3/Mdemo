@@ -164,7 +164,12 @@ test.describe.serial("Buildings Management Suite", () => {
     // Press browser back button
     await page.goBack();
     await expect(page).toHaveURL(/.*tab=buildings$/);
-    await expect(page.locator(`div[role='button']:has(h4:has-text('${firstBuildingTitle}'))`)).toBeVisible({ timeout: 15000 });
+    await expect(
+      page
+        .locator("div[role='button']")
+        .filter({ has: page.locator("h4", { hasText: firstBuildingTitle }) })
+        .first()
+    ).toBeVisible({ timeout: 15000 });
 
     await navbar.logout();
   });

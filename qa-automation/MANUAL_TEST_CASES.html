@@ -95,6 +95,16 @@ c
                         display: inline-block;
                 }
 
+                .badge-fail {
+                        background: #fee2e2;
+                        color: #991b1b;
+                        padding: 3px 8px;
+                        border-radius: 9999px;
+                        font-weight: 600;
+                        font-size: 11px;
+                        display: inline-block;
+                }
+
                 .tc-id {
                         font-weight: 700;
                         color: #2563eb;
@@ -104,7 +114,7 @@ c
 </head>
 
 <body>
-        <h1>Professional Manual Test Cases Specification (48 Test Cases)</h1>
+        <h1>Professional Manual Test Cases Specification (51 Test Cases)</h1>
         <p class="subtitle">M-Demo Web Application - Comprehensive Playwright E2E Test Suite Alignment</p>
         <table>
                 <thead>
@@ -994,6 +1004,56 @@ Role: pro</td>
 Role: admin</td>
 				<td>1. Admin retains unrestricted CRUD permissions across all entities and management panels</td>
 				<td><span class="badge-pass">Pass</span></td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-FAIL-01</td>
+				<td>tests/failing-demo.spec.js</td>
+				<td>Intentional Failure Demo</td>
+				<td><strong>Verify incorrect navbar brand title (expected to fail)</strong></td>
+				<td><span class="badge-p3">P3 - Low</span></td>
+				<td>1. Admin user exists (admin@example.com)</td>
+				<td>1. Navigate to /login
+2. Login as Admin
+3. Verify /dashboard loads
+4. Assert navbar brand title equals 'WrongAppTitle'</td>
+				<td>Email: admin@example.com
+Expected: 'WrongAppTitle'
+Actual: 'FirebaseApp'</td>
+				<td>1. Intentionally fails: Expected 'WrongAppTitle' but received 'FirebaseApp'</td>
+				<td><span class="badge-fail">Fail</span></td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-FAIL-02</td>
+				<td>tests/failing-demo.spec.js</td>
+				<td>Intentional Failure Demo</td>
+				<td><strong>Verify incorrect empty-credentials warning toast (expected to fail)</strong></td>
+				<td><span class="badge-p3">P3 - Low</span></td>
+				<td>1. User is on /login page</td>
+				<td>1. Leave email and password empty
+2. Click Sign In
+3. Assert warning toast displays 'Incorrect warning text'</td>
+				<td>Email: ''
+Password: ''
+Expected: 'Incorrect warning text'
+Actual: 'Please enter email and password'</td>
+				<td>1. Intentionally fails: Expected 'Incorrect warning text' but received 'Please enter email and password'</td>
+				<td><span class="badge-fail">Fail</span></td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-FAIL-03</td>
+				<td>tests/failing-demo.spec.js</td>
+				<td>Intentional Failure Demo</td>
+				<td><strong>Expect card count for non-existent organization search (expected to fail)</strong></td>
+				<td><span class="badge-p3">P3 - Low</span></td>
+				<td>1. Logged in as Admin</td>
+				<td>1. Navigate to Organizations tab
+2. Search for 'NonExistentOrgXYZ999'
+3. Assert organization card count equals 1</td>
+				<td>Search Query: 'NonExistentOrgXYZ999'
+Expected Count: 1
+Actual Count: 0</td>
+				<td>1. Intentionally fails: Expected 1 organization card but found 0</td>
+				<td><span class="badge-fail">Fail</span></td>
 			</tr>
 		</tbody>
         </table>

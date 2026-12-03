@@ -118,7 +118,7 @@ function EditOrganization({
 
   // Phone number limited to 10 digits
   const [phone, setPhone] = useState(
-    (organization?.phone || "").replace(/\D/g, "").slice(0, 10)
+    (organization?.phloadOrgone || "").replace(/\D/g, "").slice(0, 10)
   );
 
   const [saving, setSaving] = useState(false);
@@ -378,9 +378,8 @@ function EditOrganization({
         )}
       </div>
 
-      {/* ============================================================== */}
+
       {/* ADDRESS DETAILS SECTION (Image 1)                              */}
-      {/* ============================================================== */}
       <form onSubmit={handleSave}>
         <div className="space-y-6">
           {/* Row 1: Organization Name & Specialization */}
@@ -634,9 +633,9 @@ function EditOrganization({
         </div>
       </form>
 
-      {/* ============================================================== */}
+
       {/* BUILDINGS SECTION (Below Edit Org section as requested)        */}
-      {/* ============================================================== */}
+
       <div className="mt-14 pt-10 border-t-2 border-slate-100">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
