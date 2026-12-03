@@ -187,7 +187,7 @@ test.describe.serial("Organizations Management Suite", () => {
     // Press browser back button
     await page.goBack();
     await expect(page).toHaveURL(/.*tab=organizations$/);
-    await expect(page.locator(`div[role='button']:has(h3:has-text('${firstOrgTitle}'))`)).toBeVisible({ timeout: 15000 });
+    await expect(page.locator(`div[role='button']:has(h3:has-text('${firstOrgTitle}'))`).first()).toBeVisible({ timeout: 15000 });
 
     await navbar.logout();
   });

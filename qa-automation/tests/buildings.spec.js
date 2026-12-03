@@ -174,3 +174,118 @@ test.describe.serial("Buildings Management Suite", () => {
     await navbar.logout();
   });
 });
+
+test.describe("Buildings Enhancements Suite (Search, Bookmarks & Card Actions)", () => {
+  test.beforeEach(async ({ loginPage, navbar, buildingsPage, page }) => {
+    await loginPage.goto();
+    await loginPage.login(usersData.admin.email, usersData.admin.password);
+    await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 15000 });
+    await navbar.goToBuildings();
+    await expect(page).toHaveURL(/.*tab=buildings/, { timeout: 15000 });
+    await expect(buildingsPage.buildingSearchInput).toBeVisible({ timeout: 15000 });
+    await expect(buildingsPage.buildingCards.first()).toBeVisible({ timeout: 15000 });
+  });
+
+  test("TC-BLDG-07: Search buildings dynamically in Buildings filter bar", async ({
+    buildingsPage,
+    navbar
+  }) => {
+    const firstTitle = (await buildingsPage.buildingCards.first().locator("h4").innerText()).trim();
+    const queryTerm = firstTitle.split(" ")[0];
+
+    await expect(buildingsPage.buildingSearchInput).toBeVisible();
+    await buildingsPage.buildingSearchInput.fill(queryTerm);
+
+    await expect(
+      buildingsPage.buildingCards.filter({ has: buildingsPage.page.locator("h4", { hasText: firstTitle }) }).first()
+    ).toBeVisible();
+
+    // Non-matching query displays empty state
+    await buildingsPage.buildingSearchInput.fill("NonExistentBuildingXYZ999");
+    await expect(buildingsPage.buildingCards).toHaveCount(0);
+    await expect(buildingsPage.page.locator("h3:has-text('No buildings found')")).toBeVisible();
+
+    // Clear search restores cards
+    await buildingsPage.buildingSearchInput.fill("");
+    await expect(buildingsPage.buildingCards.first()).toBeVisible();
+
+    await navbar.logout();
+  });
+
+  test("TC-BLDG-08: Bookmark building card and filter bookmarked buildings", async ({
+    buildingsPage,
+    navbar
+  }) => {
+    const firstCard = buildingsPage.buildingCards.first();
+    const firstTitle = (await firstCard.locator("h4").innerText()).trim();
+
+    // Bookmark the first building card
+    const bookmarkBtn = firstCard.locator("button[aria-label='Bookmark building']");
+    await expect(bookmarkBtn).toBeVisible();
+    await bookmarkBtn.click();
+
+    // Toggle bookmark filter icon on
+    await expect(buildingsPage.bookmarkFilterButton).toBeVisible();
+    await buildingsPage.bookmarkFilterButton.click();
+    await expect(buildingsPage.bookmarkFilterButton).toHaveAttribute("aria-pressed", "true");
+
+    // Bookmarked building should be visible in filtered list
+    await expect(
+      buildingsPage.buildingCards.filter({ has: buildingsPage.page.locator("h4", { hasText: firstTitle }) }).first()
+    ).toBeVisible();
+
+    // Remove bookmark and turn off filter to keep state clean
+    const removeBtn = buildingsPage.buildingCards.first().locator("button[aria-label='Remove bookmark']");
+    await removeBtn.click();
+    await buildingsPage.bookmarkFilterButton.click();
+    await expect(buildingsPage.bookmarkFilterButton).toHaveAttribute("aria-pressed", "false");
+
+    await navbar.logout();
+  });
+
+  test("TC-BLDG-09: Open Building Information modal from card three-dot menu", async ({
+    buildingsPage,
+    navbar,
+    page
+  }) => {
+    const firstCard = buildingsPage.buildingCards.first();
+    const firstTitle = (await firstCard.locator("h4").innerText()).trim();
+
+    const menuBtn = firstCard.locator("button[aria-label='Building actions']");
+    await expect(menuBtn).toBeVisible();
+    await menuBtn.click();
+
+    const infoOption = page.locator("button:has-text('Building Information')");
+    await expect(infoOption).toBeVisible();
+    await infoOption.click();
+
+    // Verify Building Details modal opens with the building name
+    await expect(page.locator(`.fixed:has-text('${firstTitle}')`)).toBeVisible({ timeout: 10000 });
+
+    // Close modal
+    const closeModalBtn = page.locator(".fixed button:has-text('Close'), .fixed button:has-text('✕')").first();
+    await closeModalBtn.click();
+
+    await navbar.logout();
+  });
+
+  test("TC-BLDG-10: Navigate to Edit Building from card three-dot menu", async ({
+    buildingsPage,
+    navbar,
+    page
+  }) => {
+    const firstCard = buildingsPage.buildingCards.first();
+    const menuBtn = firstCard.locator("button[aria-label='Building actions']");
+    await menuBtn.click();
+
+    const editOption = page.locator("button:has-text('Edit Building')");
+    await expect(editOption).toBeVisible();
+    await editOption.click();
+
+    await expect(page).toHaveURL(/.*building=/);
+    await expect(buildingsPage.backButton).toBeVisible({ timeout: 10000 });
+
+    await buildingsPage.backToBuildings();
+    await navbar.logout();
+  });
+});

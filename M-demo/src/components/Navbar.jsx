@@ -8,10 +8,10 @@ import { logout } from "../services/authService";
  * - Plus & Pro see: Home, Organizations, Buildings
  */
 const NAV_TABS = [
-  { id: "home", label: "home" },
-  { id: "organizations", label: "organizations" },
-  { id: "buildings", label: "buildings" },
-  { id: "users", label: "users", adminOnly: true }
+  { id: "home", label: "Home" },
+  { id: "organizations", label: "Organizations" },
+  { id: "buildings", label: "Buildings" },
+  { id: "users", label: "Users", adminOnly: true }
 ];
 
 function Navbar({ role = "admin" }) {

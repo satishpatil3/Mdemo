@@ -5,6 +5,8 @@ export class BuildingsPage extends BasePage {
   constructor(page) {
     super(page);
     this.orgFilterSelect = page.locator("select");
+    this.buildingSearchInput = page.locator("input[aria-label='Search buildings']");
+    this.bookmarkFilterButton = page.locator("button[aria-label='Filter bookmarked buildings']");
     this.buildingCards = page.locator("div[role='button']:has(h4)");
 
     // Edit Building view

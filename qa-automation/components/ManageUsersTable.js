@@ -35,6 +35,16 @@ export class ManageUsersTable {
     return await row.locator("text=You (Active Admin)").isVisible();
   }
 
+  async archiveUser(email) {
+    const row = this.getRowByEmail(email);
+    await row.locator("button:has-text('Archive')").click();
+  }
+
+  async activateUser(email) {
+    const row = this.getRowByEmail(email);
+    await row.locator("button:has-text('Activate')").click();
+  }
+
   async deleteUser(email) {
     const row = this.getRowByEmail(email);
     // Auto-accept confirmation dialog

@@ -1,4 +1,3 @@
-c
 <!DOCTYPE html>
 <html lang="en">
 
@@ -114,7 +113,7 @@ c
 </head>
 
 <body>
-        <h1>Professional Manual Test Cases Specification (51 Test Cases)</h1>
+        <h1>Professional Manual Test Cases Specification (59 Test Cases)</h1>
         <p class="subtitle">M-Demo Web Application - Comprehensive Playwright E2E Test Suite Alignment</p>
         <table>
                 <thead>
@@ -128,13 +127,12 @@ c
                                 <th>Test Steps</th>
                                 <th>Test Data</th>
                                 <th>Expected Result</th>
-                                <th>Status</th>
                         </tr>
                 </thead>
                 <tbody>
                         <tr>
                                 <td class="tc-id">TC-LOGIN-01</td>
-                                <td>tests/login.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Admin user logs in and accesses Admin Dashboard</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -152,11 +150,10 @@ c
                                         2. URL redirects to /dashboard
                                         3. 'Admin Dashboard' heading and all 6 cards visible
                                         4. User successfully logged out</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LOGIN-02</td>
-                                <td>tests/login.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Plus user logs in and accesses Plus Dashboard</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -174,11 +171,10 @@ c
                                         2. URL redirects to /dashboard
                                         3. 'Plus Dashboard' heading and 3 Plus cards visible
                                         4. User successfully logged out</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LOGIN-03</td>
-                                <td>tests/login.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Pro user logs in and accesses Pro Dashboard</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -196,11 +192,10 @@ c
                                         2. URL redirects to /dashboard
                                         3. 'Pro Dashboard' heading and 5 Pro cards visible
                                         4. User successfully logged out</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LOGIN-04</td>
-                                <td>tests/login.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Show warning toast on empty credentials</strong></td>
                                 <td><span class="badge-p2">P2 - High</span></td>
@@ -213,11 +208,10 @@ c
                                 <td>1. Amber warning toast: 'Please enter email and password'
                                         2. Form submission blocked
                                         3. User remains on /login</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LOGIN-05</td>
-                                <td>tests/login.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Reject non-existent user with invalid credentials toast</strong></td>
                                 <td><span class="badge-p2">P2 - High</span></td>
@@ -230,11 +224,10 @@ c
                                         Password: WrongPassword123!</td>
                                 <td>1. Rose error toast: 'Invalid email or password. Please check your credentials.'
                                         2. Remains on /login page</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-SIGNUP-01</td>
-                                <td>tests/signup.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Show warning if email or password is empty</strong></td>
                                 <td><span class="badge-p2">P2 - High</span></td>
@@ -247,11 +240,10 @@ c
                                 <td>1. Warning toast: 'Please enter email and password'
                                         2. Registration is not attempted
                                         3. User remains on /signup</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-SIGNUP-02</td>
-                                <td>tests/signup.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Show warning if password is less than 6 characters</strong></td>
                                 <td><span class="badge-p2">P2 - High</span></td>
@@ -265,11 +257,10 @@ c
                                 <td>1. Warning toast: 'Password must be at least 6 characters'
                                         2. No request sent to Firebase
                                         3. User remains on /signup</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-SIGNUP-03</td>
-                                <td>tests/signup.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Inform user and redirect to login if account is already registered</strong>
                                 </td>
@@ -284,11 +275,10 @@ c
                                         Password: Password123!</td>
                                 <td>1. Info toast: 'Email is already registered. Please go to Login.'
                                         2. Automatically redirects to /login</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-SIGNUP-04</td>
-                                <td>tests/signup.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Authentication</td>
                                 <td><strong>Click 'Login' link navigates to /login page</strong></td>
                                 <td><span class="badge-p3">P3 - Medium</span></td>
@@ -298,11 +288,10 @@ c
                                 <td>None</td>
                                 <td>1. Browser navigates to /login
                                         2. Login heading and inputs are displayed</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LOGOUT-01</td>
-                                <td>tests/logout.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Session & Guardrails</td>
                                 <td><strong>Successfully logout from Dashboard and revoke session</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -318,11 +307,10 @@ c
                                 <td>1. User redirected to / or /login
                                         2. Navigating to /dashboard is blocked by ProtectedRoute and redirects back to
                                         /login</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LOGOUT-02</td>
-                                <td>tests/logout.spec.js</td>
+                                <td>tests/auth.spec.js</td>
                                 <td>Session & Guardrails</td>
                                 <td><strong>Protected route redirects unauthenticated user to /login</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -333,11 +321,10 @@ c
                                 <td>URL: /dashboard</td>
                                 <td>1. ProtectedRoute catches unauthenticated state
                                         2. Immediately redirects browser to /login</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-ADDUSER-01</td>
-                                <td>tests/add-user.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Admin opens modal and verifies role selection options</strong></td>
                                 <td><span class="badge-p2">P2 - High</span></td>
@@ -351,11 +338,10 @@ c
                                 <td>Role Radios: plus, pro, admin</td>
                                 <td>1. Modal displays all 3 role radio options correctly
                                         2. Modal cleanly closes when 'X' is clicked</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-ADDUSER-02</td>
-                                <td>tests/add-user.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Prevent adding user if email already exists in database</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -372,11 +358,10 @@ c
                                 <td>1. Error toast: 'User with email "plus@example.com" already exists'
                                         2. Duplicate record rejected in Firestore
                                         3. Click 'X' to close modal</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-ADDUSER-03</td>
-                                <td>tests/add-user.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Close Add User modal using Cancel button</strong></td>
                                 <td><span class="badge-p3">P3 - Medium</span></td>
@@ -386,11 +371,10 @@ c
                                 <td>None</td>
                                 <td>1. Modal closes immediately
                                         2. User returns to Admin Dashboard view without saving changes</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-MANAGE-01</td>
-                                <td>tests/manage-users.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>View users table with registered status badges</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -409,11 +393,10 @@ c
                                 <td>1. Table displays all users
                                         2. Role badges (Admin, Plus, Pro) and status badges (Signed Up) render properly
                                 </td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-MANAGE-02</td>
-                                <td>tests/manage-users.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Self-deletion guardrail prevents logged-in admin from deleting
                                                 themselves</strong></td>
@@ -425,11 +408,10 @@ c
                                 <td>User: admin@example.com (current user)</td>
                                 <td>1. Row displays gray 'You (Active Admin)' badge
                                         2. Red 'Delete' button is NOT rendered, preventing self-deletion</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-MANAGE-03</td>
-                                <td>tests/manage-users.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Close Manage Users section using X button</strong></td>
                                 <td><span class="badge-p3">P3 - Medium</span></td>
@@ -440,11 +422,10 @@ c
                                 <td>None</td>
                                 <td>1. 'Manage Users' table section closes cleanly
                                         2. Returns to standard Admin Dashboard grid view</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-ROLE-01</td>
-                                <td>tests/role-management.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Self-demotion guardrail prevents logged-in admin from altering own
                                                 role</strong></td>
@@ -461,11 +442,10 @@ c
                                         2. Error toast: 'You cannot change your own access level to prevent locking
                                         yourself out of Admin Dashboard.'
                                         3. Admin role unchanged</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-ROLE-02</td>
-                                <td>tests/role-management.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Admin successfully updates role of a registered user</strong></td>
                                 <td><span class="badge-p1">P1 - Critical</span></td>
@@ -483,11 +463,10 @@ c
                                 <td>1. Success toast: 'User plus@example.com role changed to PRO successfully!'
                                         2. Role badge updates to PRO
                                         3. Reset back to PLUS gives success toast and maintains clean state</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-ROLE-03</td>
-                                <td>tests/role-management.spec.js</td>
+                                <td>tests/users.spec.js</td>
                                 <td>Admin Features</td>
                                 <td><strong>Close Role Management section using X button</strong></td>
                                 <td><span class="badge-p3">P3 - Medium</span></td>
@@ -497,7 +476,6 @@ c
                                 <td>None</td>
                                 <td>1. 'Role Management' section closes cleanly
                                         2. Returns to standard Admin Dashboard grid view</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         			<tr>
 				<td class="tc-id">TC-VIEWS-01</td>
@@ -519,7 +497,6 @@ Password: Password123!</td>
 3. All 4 navigation tabs (Home, Organizations, Buildings, Users) visible
 4. Home overview displays live platform metrics cards (Total Users, Total Organizations, Total Buildings)
 5. User logs out cleanly</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
                         			<tr>
 				<td class="tc-id">TC-VIEWS-02</td>
@@ -542,7 +519,6 @@ Password: Password123!</td>
 3. Tabs: Home, Organizations, Buildings visible; Users tab is hidden
 4. Home overview shows live platform metrics
 5. User logs out cleanly</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
                         			<tr>
 				<td class="tc-id">TC-VIEWS-03</td>
@@ -565,7 +541,6 @@ Password: Password123!</td>
 3. Tabs: Home, Organizations, Buildings visible; Users tab is hidden
 4. Home overview shows live platform metrics
 5. User logs out cleanly</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
                         <!-- End-to-End User Lifecycle Suite -->
                         <tr>
@@ -586,7 +561,6 @@ Password: Password123!</td>
                                 <td>1. Success toast: 'Account Created with PLUS Role! Please login.'
                                         2. Account created in Firestore with role 'plus' and status 'signed_up'
                                         3. Redirects to /login</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LIFE-02</td>
@@ -606,7 +580,6 @@ Password: Password123!</td>
                                 <td>1. User accesses /dashboard
                                         2. 'Plus Dashboard' is displayed with 3 Plus cards
                                         3. User logs out and returns to /login</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LIFE-03</td>
@@ -629,7 +602,6 @@ Password: Password123!</td>
                                         successfully!'
                                         2. Role updated to 'pro' in Firestore
                                         3. Admin logs out</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LIFE-04</td>
@@ -650,7 +622,6 @@ Password: Password123!</td>
                                         2. All 5 Pro cards visible (Advanced Analytics, Export Reports, Priority
                                         Support, etc.)
                                         3. User logs out</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                         <tr>
                                 <td class="tc-id">TC-LIFE-05</td>
@@ -672,7 +643,6 @@ Password: Password123!</td>
                                         2. lifecycle_user@example.com is completely removed from Firestore
                                         3. Table confirms row is gone
                                         4. Admin logs out cleanly</td>
-                                <td><span class="badge-pass">Pass</span></td>
                         </tr>
                 
 			<tr>
@@ -690,7 +660,6 @@ Password: Password123!</td>
 Password: Password123!</td>
 				<td>1. Home tab active by default
 2. Metric cards render correct numeric counts without infinite loading spinners</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-HOME-02</td>
@@ -707,7 +676,6 @@ Password: Password123!</td>
 				<td>N/A</td>
 				<td>1. Quick links redirect smoothly to active tabs
 2. Navbar active state updates accordingly</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-HOME-03</td>
@@ -722,7 +690,6 @@ Password: Password123!</td>
 				<td>N/A</td>
 				<td>1. System status banner is green/operational
 2. Getting started guide renders clearly</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-HOME-04</td>
@@ -738,7 +705,6 @@ Password: Password123!</td>
 4. Verify Total Organizations metric incremented by 1</td>
 				<td>Temp Org: 'Metric Test Org'</td>
 				<td>1. Metric counter reflects new organization count without hard page reload</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-ORG-01</td>
@@ -753,7 +719,6 @@ Password: Password123!</td>
 				<td>N/A</td>
 				<td>1. Organizations grid renders with card layout
 2. Card headers and action buttons are visible</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-ORG-02</td>
@@ -769,7 +734,6 @@ Password: Password123!</td>
 				<td>Name: 'Acme Global Corp'</td>
 				<td>1. Toast confirms creation
 2. New card 'Acme Global Corp' appears in the grid</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-ORG-03</td>
@@ -784,7 +748,6 @@ Password: Password123!</td>
 				<td>Name: ''</td>
 				<td>1. Form validation error or warning toast: 'Please enter organization name'
 2. No blank record is created</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-ORG-04</td>
@@ -799,7 +762,6 @@ Password: Password123!</td>
 4. Verify Organization Specialization field exists (defaulting to Corporate)</td>
 				<td>N/A</td>
 				<td>1. Edit view loads cleanly with all fields pre-populated</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-ORG-05</td>
@@ -817,7 +779,6 @@ Password: Password123!</td>
 Specialization: 'AI'</td>
 				<td>1. Changes saved to Firestore
 2. Card displays updated name and specialization badge</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-ORG-06</td>
@@ -835,7 +796,6 @@ Specialization: 'AI'</td>
 				<td>1. Building created under this organization
 2. Redirects to Buildings tab
 3. New building card renders immediately without browser refresh</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-ORG-07</td>
@@ -851,7 +811,6 @@ Specialization: 'AI'</td>
 				<td>Target Org: 'Acme Tech Solutions'</td>
 				<td>1. Organization removed from Firestore
 2. Card disappears from grid</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-BLDG-01</td>
@@ -865,7 +824,6 @@ Specialization: 'AI'</td>
 3. Verify building cards display name, address, and assigned organization</td>
 				<td>N/A</td>
 				<td>1. Buildings grid renders all registered building cards</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-BLDG-02</td>
@@ -883,7 +841,6 @@ Specialization: 'AI'</td>
 				<td>Org: 'Acme Global Corp'</td>
 				<td>1. Clean header layout with right-aligned dropdown only
 2. Filtering accurately displays matching cards only</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-BLDG-03</td>
@@ -901,7 +858,6 @@ Specialization: 'AI'</td>
 Address: '123 Innovation Way'</td>
 				<td>1. Success toast notification
 2. Building card immediately added to grid without page refresh</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-BLDG-04</td>
@@ -915,7 +871,6 @@ Address: '123 Innovation Way'</td>
 				<td>Name: ''</td>
 				<td>1. Validation warning toast displayed
 2. Form submission prevented</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-BLDG-05</td>
@@ -931,7 +886,6 @@ Address: '123 Innovation Way'</td>
 				<td>Name: 'Silicon Plaza Tower A'</td>
 				<td>1. Success toast
 2. Updated name reflected on card upon returning to grid</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-BLDG-06</td>
@@ -946,7 +900,6 @@ Address: '123 Innovation Way'</td>
 				<td>Building: 'Silicon Plaza Tower A'</td>
 				<td>1. Success toast: 'Building deleted successfully'
 2. Building card removed from grid</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-RBAC-01</td>
@@ -966,7 +919,6 @@ Address: '123 Innovation Way'</td>
 Role: plus</td>
 				<td>1. Plus user cannot create, edit, or delete orgs or buildings
 2. Users tab is inaccessible and redirects to Home</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-RBAC-02</td>
@@ -987,7 +939,6 @@ Role: pro</td>
 				<td>1. Pro user can edit organizations and buildings
 2. Pro user can add buildings
 3. Pro user cannot delete any organizations, buildings, or access user management</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-RBAC-03</td>
@@ -1003,7 +954,6 @@ Role: pro</td>
 				<td>Email: admin@example.com
 Role: admin</td>
 				<td>1. Admin retains unrestricted CRUD permissions across all entities and management panels</td>
-				<td><span class="badge-pass">Pass</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-FAIL-01</td>
@@ -1020,7 +970,6 @@ Role: admin</td>
 Expected: 'WrongAppTitle'
 Actual: 'FirebaseApp'</td>
 				<td>1. Intentionally fails: Expected 'WrongAppTitle' but received 'FirebaseApp'</td>
-				<td><span class="badge-fail">Fail</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-FAIL-02</td>
@@ -1037,7 +986,6 @@ Password: ''
 Expected: 'Incorrect warning text'
 Actual: 'Please enter email and password'</td>
 				<td>1. Intentionally fails: Expected 'Incorrect warning text' but received 'Please enter email and password'</td>
-				<td><span class="badge-fail">Fail</span></td>
 			</tr>
 			<tr>
 				<td class="tc-id">TC-FAIL-03</td>
@@ -1053,7 +1001,121 @@ Actual: 'Please enter email and password'</td>
 Expected Count: 1
 Actual Count: 0</td>
 				<td>1. Intentionally fails: Expected 1 organization card but found 0</td>
-				<td><span class="badge-fail">Fail</span></td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-BLDG-07</td>
+				<td>tests/buildings.spec.js</td>
+				<td>Buildings</td>
+				<td><strong>Search buildings dynamically in Buildings filter bar</strong></td>
+				<td><span class="badge-p2">P2 - High</span></td>
+				<td>1. Logged in as Admin
+2. At least one building exists</td>
+				<td>1. Navigate to Buildings tab
+2. Type partial building name in 'Search buildings...' input
+3. Verify matching building card remains visible
+4. Type non-matching query and verify empty state message</td>
+				<td>Query: First building prefix / 'NonExistentBuildingXYZ999'</td>
+				<td>1. Buildings grid filters dynamically by search query
+2. Empty state displayed when no buildings match</td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-BLDG-08</td>
+				<td>tests/buildings.spec.js</td>
+				<td>Buildings</td>
+				<td><strong>Bookmark building card and filter bookmarked buildings</strong></td>
+				<td><span class="badge-p2">P2 - High</span></td>
+				<td>1. Logged in as Admin
+2. At least one building exists</td>
+				<td>1. Navigate to Buildings tab
+2. Click Bookmark icon on a building card
+3. Click the Bookmark filter icon beside Search & All Organizations
+4. Verify only bookmarked building(s) are shown</td>
+				<td>Action: Toggle Bookmark icon</td>
+				<td>1. Building is added to bookmarked list
+2. Bookmark filter displays only bookmarked buildings</td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-BLDG-09</td>
+				<td>tests/buildings.spec.js</td>
+				<td>Buildings</td>
+				<td><strong>Open Building Information modal from card three-dot menu</strong></td>
+				<td><span class="badge-p2">P2 - High</span></td>
+				<td>1. Logged in as Admin
+2. At least one building exists</td>
+				<td>1. Navigate to Buildings tab
+2. Click three-dot (⋮) menu on top-right of a building card
+3. Click 'Building Information'</td>
+				<td>Menu Option: 'Building Information'</td>
+				<td>1. Building Details modal opens showing building specifications</td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-BLDG-10</td>
+				<td>tests/buildings.spec.js</td>
+				<td>Buildings</td>
+				<td><strong>Navigate to Edit Building from card three-dot menu</strong></td>
+				<td><span class="badge-p2">P2 - High</span></td>
+				<td>1. Logged in as Admin
+2. At least one building exists</td>
+				<td>1. Navigate to Buildings tab
+2. Click three-dot (⋮) menu on top-right of a building card
+3. Click 'Edit Building'</td>
+				<td>Menu Option: 'Edit Building'</td>
+				<td>1. Navigates to Edit Building view (?tab=buildings&amp;building=...)</td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-NAV-01</td>
+				<td>tests/home.spec.js</td>
+				<td>Navigation Bar</td>
+				<td><strong>Verify Navbar tab labels are capitalized</strong></td>
+				<td><span class="badge-p3">P3 - Low</span></td>
+				<td>1. Logged in as Admin</td>
+				<td>1. Inspect top Navbar menu labels</td>
+				<td>Expected Labels: Home, Organizations, Buildings, Users</td>
+				<td>1. First letter of each Navbar menu item is capitalized</td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-USER-ARCH-01</td>
+				<td>tests/users.spec.js</td>
+				<td>Users Management</td>
+				<td><strong>Verify top-right Users controls &amp; Active Users card layout</strong></td>
+				<td><span class="badge-p2">P2 - High</span></td>
+				<td>1. Logged in as Admin</td>
+				<td>1. Navigate to Users tab
+2. Verify Search, Add User, and Active/Archived dropdown appear at top-right
+3. Verify Active Users cards display Name, Email, and green profile icon without bottom Archived bar</td>
+				<td>Default Filter: Active Users</td>
+				<td>1. Top-right controls render properly
+2. Active Users cards match compact layout with green profile icon</td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-USER-ARCH-02</td>
+				<td>tests/users.spec.js</td>
+				<td>Users Management</td>
+				<td><strong>Search users dynamically in Users section</strong></td>
+				<td><span class="badge-p2">P2 - High</span></td>
+				<td>1. Logged in as Admin</td>
+				<td>1. Navigate to Users tab
+2. Type user email in top-right Search input
+3. Verify matching user card displays</td>
+				<td>Query: plus@example.com / 'NoSuchUserXYZ999'</td>
+				<td>1. User cards filter dynamically by name, email, or role</td>
+			</tr>
+			<tr>
+				<td class="tc-id">TC-USER-ARCH-03</td>
+				<td>tests/users.spec.js</td>
+				<td>Users Management</td>
+				<td><strong>Archive user from Manage Users and Activate from Archived Users card</strong></td>
+				<td><span class="badge-p1">P1 - Critical</span></td>
+				<td>1. Logged in as Admin</td>
+				<td>1. Navigate to Users tab and open Manage Users table
+2. Verify Archive and Delete buttons are both present
+3. Click 'Archive' on target user
+4. Switch top-right dropdown to 'Archived Users'
+5. Verify Archived card with gray 'Archived' bar and 'Activate' button
+6. Click 'Activate' on the card to restore user</td>
+				<td>Target User: plus@example.com</td>
+				<td>1. User moves to Archived Users list with 'Archived' card footer
+2. Clicking 'Activate' restores user back to Active Users</td>
 			</tr>
 		</tbody>
         </table>

@@ -107,4 +107,21 @@ test.describe("Home Dashboard & Navbar Navigation Suite", () => {
 
     await navbar.logout();
   });
+
+  test("TC-NAV-01: Verify Navbar tab labels are capitalized (Home, Organizations, Buildings, Users)", async ({
+    loginPage,
+    navbar,
+    page
+  }) => {
+    await loginPage.goto();
+    await loginPage.login(usersData.admin.email, usersData.admin.password);
+    await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 15000 });
+
+    await expect(navbar.homeTab).toHaveText("Home");
+    await expect(navbar.organizationsTab).toHaveText("Organizations");
+    await expect(navbar.buildingsTab).toHaveText("Buildings");
+    await expect(navbar.usersTab).toHaveText("Users");
+
+    await navbar.logout();
+  });
 });

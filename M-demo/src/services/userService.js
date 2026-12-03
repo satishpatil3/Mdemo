@@ -72,6 +72,7 @@ export const getAllUsers = async () => {
         email: data.email || "No email",
         role: data.role || "plus",
         isSignedUp: isSignedUp,
+        isArchived: Boolean(data.isArchived),
         status: isSignedUp ? "signed_up" : "pending_signup",
         source: data.source || (isSignedUp ? "signup" : "admin"),
         createdAt: data.createdAt || ""
@@ -136,6 +137,15 @@ export const updateUserRoleByEmail = async (email, newRole, callerEmail = "") =>
   }
 
   return true;
+};
+
+// Archive or restore (activate) a user by doc id
+export const updateUserArchiveStatus = async (userId, isArchived) => {
+  const userDocRef = doc(db, "users", userId);
+  return updateDoc(userDocRef, {
+    isArchived: Boolean(isArchived),
+    updatedAt: new Date().toISOString()
+  });
 };
 
 // Delete user by doc id

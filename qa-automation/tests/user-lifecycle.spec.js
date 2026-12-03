@@ -31,14 +31,17 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
     // Self-healing pre-cleanup: Ensure user doesn't exist from a previous interrupted run
     await loginPage.goto();
     await loginPage.login(usersData.admin.email, usersData.admin.password);
+    await expect(page).toHaveURL(/.*\/dashboard/);
     await adminPage.openManageUsers();
+    await adminPage.manageUsersTable.tableRows.first().waitFor({ state: "visible", timeout: 15000 });
     const existingRow = adminPage.manageUsersTable.getRowByEmail(testUser.email);
     if ((await existingRow.count()) > 0) {
       await adminPage.manageUsersTable.deleteUser(testUser.email);
-      await page.waitForTimeout(500);
+      await adminPage.manageUsersTable.expectUserNotPresent(testUser.email);
     }
     await adminPage.manageUsersTable.close();
     await navbar.logout();
+    await expect(page).toHaveURL(/\/(login)?$/);
   });
 
   test.afterAll(async () => {
@@ -64,10 +67,11 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
 
     // Logout to prepare for Admin actions
     await navbar.logout();
-    await expect(page).toHaveURL(/.*\/login/);
+    await expect(page).toHaveURL(/\/(login)?$/);
   });
 
   test("Step 3: Admin logs in and upgrades new user role to PRO", async () => {
+    await loginPage.goto();
     await loginPage.login(usersData.admin.email, usersData.admin.password);
     await expect(page).toHaveURL(/.*\/dashboard/);
     await adminPage.expectPageLoaded();
@@ -82,10 +86,11 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
     // Close Role Management & logout Admin
     await adminPage.roleManagementSection.close();
     await navbar.logout();
-    await expect(page).toHaveURL(/.*\/login/);
+    await expect(page).toHaveURL(/\/(login)?$/);
   });
 
   test("Step 4: User logs in again and verifies upgraded Pro Dashboard access", async () => {
+    await loginPage.goto();
     await loginPage.login(testUser.email, testUser.password);
 
     await expect(page).toHaveURL(/.*\/dashboard/);
@@ -93,10 +98,11 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
 
     // Logout
     await navbar.logout();
-    await expect(page).toHaveURL(/.*\/login/);
+    await expect(page).toHaveURL(/\/(login)?$/);
   });
 
   test("Step 5: Admin logs in, deletes the user, and verifies removal", async () => {
+    await loginPage.goto();
     await loginPage.login(usersData.admin.email, usersData.admin.password);
     await expect(page).toHaveURL(/.*\/dashboard/);
     await adminPage.expectPageLoaded();

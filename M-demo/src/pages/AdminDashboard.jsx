@@ -55,13 +55,48 @@ function AdminDashboard({ role = "plus" }) {
   const [allBuildings, setAllBuildings] = useState([]);
   const [loadingBuildings, setLoadingBuildings] = useState(true);
   const [selectedBuildingForModal, setSelectedBuildingForModal] = useState(null);
+  const [buildingSearchQuery, setBuildingSearchQuery] = useState("");
+  const [showBookmarkedOnly, setShowBookmarkedOnly] = useState(false);
+  const [openBuildingMenuId, setOpenBuildingMenuId] = useState(null);
+  const [bookmarkedBuildingIds, setBookmarkedBuildingIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem("bookmarked_buildings");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
   const selectedOrgFilter = orgFilterParam;
+
+  const toggleBookmarkBuilding = (buildingId) => {
+    if (!buildingId) return;
+    setBookmarkedBuildingIds((prev) => {
+      const exists = prev.includes(buildingId);
+      const next = exists ? prev.filter((id) => id !== buildingId) : [...prev, buildingId];
+      try {
+        localStorage.setItem("bookmarked_buildings", JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (!openBuildingMenuId) return;
+    const handleDocClick = () => setOpenBuildingMenuId(null);
+    document.addEventListener("click", handleDocClick);
+    return () => document.removeEventListener("click", handleDocClick);
+  }, [openBuildingMenuId]);
 
   // Users State (under the "users" tab and for Home overview metrics)
   const [userCount, setUserCount] = useState(0);
   const [loadingUsers, setLoadingUsers] = useState(true);
   const [showAddUser, setShowAddUser] = useState(false);
   const [activeUserView, setActiveUserView] = useState(""); // "" | "manageUsers" | "roleManagement"
+  const [userStatusFilter, setUserStatusFilter] = useState("active"); // "active" | "archived"
+  const [userSearchQuery, setUserSearchQuery] = useState("");
+  const [usersRefreshTrigger, setUsersRefreshTrigger] = useState(0);
 
   // Fetch organizations from Firestore
   const loadOrgs = useCallback(async () => {
@@ -235,50 +270,67 @@ function AdminDashboard({ role = "plus" }) {
     );
   }, [organizations, searchQuery]);
 
-  // Filter buildings strictly based on organization (robust matching by orgId and orgName)
+  // Filter buildings strictly based on organization, search query, and bookmark filter
   const displayedBuildings = useMemo(() => {
     const rawFilter = (selectedOrgFilter || "").trim();
-    if (!rawFilter || rawFilter.toLowerCase() === "all" || rawFilter.toLowerCase() === "all organizations") {
-      return allBuildings || [];
+    let list = allBuildings || [];
+
+    if (rawFilter && rawFilter.toLowerCase() !== "all" && rawFilter.toLowerCase() !== "all organizations") {
+      const filterLower = rawFilter.toLowerCase();
+
+      // Find the organization from organizations list that matches either by id or name
+      const matchedOrg = (organizations || []).find(
+        (o) =>
+          o &&
+          (o.id === rawFilter ||
+            (o.name && typeof o.name === "string" && o.name.trim().toLowerCase() === filterLower))
+      );
+
+      const targetOrgId = matchedOrg ? matchedOrg.id : "";
+      const targetOrgName = matchedOrg && matchedOrg.name ? matchedOrg.name.trim().toLowerCase() : filterLower;
+
+      list = list.filter((b) => {
+        if (!b) return false;
+        const bOrgId = (b.orgId || "").trim();
+        const bOrgName = (b.orgName || "").trim().toLowerCase();
+
+        // 1. Match by orgId
+        if (targetOrgId && bOrgId && bOrgId === targetOrgId) {
+          return true;
+        }
+        if (bOrgId && bOrgId === rawFilter) {
+          return true;
+        }
+
+        // 2. Match by orgName
+        if (targetOrgName && bOrgName && bOrgName === targetOrgName) {
+          return true;
+        }
+        if (bOrgName && bOrgName === filterLower) {
+          return true;
+        }
+
+        return false;
+      });
     }
 
-    const filterLower = rawFilter.toLowerCase();
+    if (showBookmarkedOnly) {
+      list = list.filter((b) => b?.id && bookmarkedBuildingIds.includes(b.id));
+    }
 
-    // Find the organization from organizations list that matches either by id or name
-    const matchedOrg = (organizations || []).find(
-      (o) =>
-        o &&
-        (o.id === rawFilter ||
-          (o.name && typeof o.name === "string" && o.name.trim().toLowerCase() === filterLower))
-    );
+    const bQuery = (buildingSearchQuery || "").trim().toLowerCase();
+    if (bQuery) {
+      list = list.filter(
+        (b) =>
+          (b?.name && typeof b.name === "string" && b.name.toLowerCase().includes(bQuery)) ||
+          (b?.orgName && typeof b.orgName === "string" && b.orgName.toLowerCase().includes(bQuery)) ||
+          (b?.country && typeof b.country === "string" && b.country.toLowerCase().includes(bQuery)) ||
+          (b?.city && typeof b.city === "string" && b.city.toLowerCase().includes(bQuery))
+      );
+    }
 
-    const targetOrgId = matchedOrg ? matchedOrg.id : "";
-    const targetOrgName = matchedOrg && matchedOrg.name ? matchedOrg.name.trim().toLowerCase() : filterLower;
-
-    return (allBuildings || []).filter((b) => {
-      if (!b) return false;
-      const bOrgId = (b.orgId || "").trim();
-      const bOrgName = (b.orgName || "").trim().toLowerCase();
-
-      // 1. Match by orgId
-      if (targetOrgId && bOrgId && bOrgId === targetOrgId) {
-        return true;
-      }
-      if (bOrgId && bOrgId === rawFilter) {
-        return true;
-      }
-
-      // 2. Match by orgName
-      if (targetOrgName && bOrgName && bOrgName === targetOrgName) {
-        return true;
-      }
-      if (bOrgName && bOrgName === filterLower) {
-        return true;
-      }
-
-      return false;
-    });
-  }, [allBuildings, selectedOrgFilter, organizations]);
+    return list;
+  }, [allBuildings, selectedOrgFilter, organizations, showBookmarkedOnly, bookmarkedBuildingIds, buildingSearchQuery]);
 
   // Handle organization deletion from Edit view
   const handleDeleteFromEdit = async (id, name) => {
@@ -474,11 +526,73 @@ function AdminDashboard({ role = "plus" }) {
       {/* TAB 2: USERS (Add User, Manage Users, Role Management)        */}
       {/* ============================================================== */}
       {activeTab === "users" && normRole === "admin" && (
-        <section className="animate-in fade-in duration-200">
-          {/* Manage Users Functional View */}
+        <section className="animate-in fade-in duration-200 space-y-6">
+          {/* Top-Right Controls: Search + Add User + Active/Archived Dropdown */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+            {/* Search Users Input */}
+            <div className="relative w-full sm:w-64">
+              <input
+                type="text"
+                placeholder="Search"
+                aria-label="Search users"
+                value={userSearchQuery}
+                onChange={(e) => setUserSearchQuery(e.target.value)}
+                className="w-full bg-white border border-slate-300 rounded-xl pl-4 pr-10 py-2.5 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-xs"
+              />
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAddUser(true)}
+              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-semibold px-4 py-2.5 rounded-xl border border-slate-300 shadow-xs hover:shadow transition text-sm shrink-0 cursor-pointer"
+            >
+              <svg className="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Add User</span>
+            </button>
+
+            {/* Active / Archived Users Dropdown */}
+            <select
+              aria-label="Filter users by status"
+              value={userStatusFilter}
+              onChange={(e) => setUserStatusFilter(e.target.value)}
+              className="w-full sm:w-auto bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-xs cursor-pointer"
+            >
+              <option value="active">Active Users</option>
+              <option value="archived">Archived Users</option>
+            </select>
+          </div>
+
+          {/* Active / Archived Users Small Cards Above Manage Users */}
+          <div>
+            <ManageUsers
+              compact
+              statusFilter={userStatusFilter}
+              searchQuery={userSearchQuery}
+              refreshTrigger={usersRefreshTrigger}
+              onUsersChanged={() => setUsersRefreshTrigger((prev) => prev + 1)}
+            />
+          </div>
+
+          {/* Manage Users Functional View (Table with Archive/Activate & Delete) */}
           {activeUserView === "manageUsers" && (
             <div className="mb-8">
-              <ManageUsers onClose={() => setActiveUserView("")} />
+              <ManageUsers
+                refreshTrigger={usersRefreshTrigger}
+                onUsersChanged={() => setUsersRefreshTrigger((prev) => prev + 1)}
+                onClose={() => setActiveUserView("")}
+              />
             </div>
           )}
 
@@ -503,7 +617,12 @@ function AdminDashboard({ role = "plus" }) {
 
           {/* Add User Popup Modal */}
           {showAddUser && (
-            <AddUserForm onClose={() => setShowAddUser(false)} />
+            <AddUserForm
+              onClose={() => {
+                setShowAddUser(false);
+                setUsersRefreshTrigger((prev) => prev + 1);
+              }}
+            />
           )}
         </section>
       )}
@@ -704,8 +823,59 @@ function AdminDashboard({ role = "plus" }) {
             />
           ) : (
             <>
-              {/* Organization Filter Dropdown (right-aligned) */}
-              <div className="flex justify-end mb-6">
+              {/* Filters Area: Search + Bookmark Filter + Organization Filter Dropdown (right-aligned) */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 mb-6">
+                {/* Search Buildings Input */}
+                <div className="relative w-full sm:w-64">
+                  <input
+                    type="text"
+                    placeholder="Search buildings..."
+                    aria-label="Search buildings"
+                    value={buildingSearchQuery}
+                    onChange={(e) => setBuildingSearchQuery(e.target.value)}
+                    className="w-full bg-white border border-slate-300 rounded-xl pl-4 pr-10 py-2.5 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-xs"
+                  />
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                      />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Bookmark Filter Icon Button */}
+                <button
+                  type="button"
+                  onClick={() => setShowBookmarkedOnly((prev) => !prev)}
+                  title={showBookmarkedOnly ? "Show all buildings" : "Show bookmarked buildings"}
+                  aria-label="Filter bookmarked buildings"
+                  aria-pressed={showBookmarkedOnly}
+                  className={`inline-flex items-center justify-center p-2.5 rounded-xl border transition shadow-xs cursor-pointer ${
+                    showBookmarkedOnly
+                      ? "bg-amber-50 border-amber-400 text-amber-600"
+                      : "bg-white border-slate-300 text-slate-600 hover:bg-slate-50"
+                  }`}
+                >
+                  <svg
+                    className={`w-5 h-5 ${showBookmarkedOnly ? "fill-amber-500 text-amber-500" : "text-slate-600"}`}
+                    fill={showBookmarkedOnly ? "currentColor" : "none"}
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+                    />
+                  </svg>
+                </button>
+
+                {/* Organization Filter Dropdown */}
                 <div className="relative">
                   <select
                     value={
@@ -771,33 +941,132 @@ function AdminDashboard({ role = "plus" }) {
                 </div>
               ) : (
                 <div className="grid md:grid-cols-3 gap-6">
-                  {(displayedBuildings || []).map((b) => (
+                  {(displayedBuildings || []).map((b) => {
+                    const isBookmarked = b?.id && bookmarkedBuildingIds.includes(b.id);
+                    const isMenuOpen = b?.id && openBuildingMenuId === b.id;
+
+                    return (
                     <div
                       key={b?.id}
                       role="button"
                       tabIndex={0}
                       onClick={() => handleSelectBuilding(b)}
-                      className="bg-white rounded-2xl border border-slate-300 p-6 min-h-[210px] shadow-xs hover:shadow-md hover:border-slate-400 transition-all duration-200 cursor-pointer flex flex-col justify-between group select-none"
+                      className="relative bg-white rounded-2xl border border-slate-300 p-6 min-h-[210px] shadow-xs hover:shadow-md hover:border-slate-400 transition-all duration-200 cursor-pointer flex flex-col justify-between group select-none"
                     >
-                      {/* Building Top Section: Icon + Name */}
-                      <div className="flex items-start gap-3.5">
-                        <div className="w-10 h-10 rounded-xl bg-white border-2 border-slate-900 text-slate-900 flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-                          <svg className="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                              d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
-                            />
-                          </svg>
+                      {/* Building Top Section: Icon + Name + Bookmark & 3-Dot Actions */}
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                          <div className="w-10 h-10 rounded-xl bg-white border-2 border-slate-900 text-slate-900 flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                            <svg className="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"
+                              />
+                            </svg>
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <h4 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition truncate" title={b?.name || "Unnamed Building"}>
+                              {b?.name || "Unnamed Building"}
+                            </h4>
+                            <p className="text-xs text-slate-500 mt-0.5 truncate">
+                              {b?.orgName || ""}
+                            </p>
+                          </div>
                         </div>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition truncate" title={b?.name || "Unnamed Building"}>
-                            {b?.name || "Unnamed Building"}
-                          </h4>
-                          <p className="text-xs text-slate-500 mt-0.5 truncate">
-                            {b?.orgName || ""}
-                          </p>
+
+                        {/* Top-Right Actions: Bookmark + Three-Dot Menu */}
+                        <div className="flex items-center gap-1 shrink-0 relative">
+                          <button
+                            type="button"
+                            aria-label={isBookmarked ? "Remove bookmark" : "Bookmark building"}
+                            title={isBookmarked ? "Remove bookmark" : "Bookmark building"}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleBookmarkBuilding(b?.id);
+                            }}
+                            className={`p-1.5 rounded-lg transition cursor-pointer ${
+                              isBookmarked
+                                ? "text-amber-500 hover:bg-amber-50"
+                                : "text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                            }`}
+                          >
+                            <svg
+                              className="w-4 h-4"
+                              fill={isBookmarked ? "currentColor" : "none"}
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"
+                              />
+                            </svg>
+                          </button>
+
+                          <button
+                            type="button"
+                            aria-label="Building actions"
+                            title="Building actions"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setOpenBuildingMenuId((prev) => (prev === b?.id ? null : b?.id));
+                            }}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+                          >
+                            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                              <circle cx="12" cy="5" r="1.8" />
+                              <circle cx="12" cy="12" r="1.8" />
+                              <circle cx="12" cy="19" r="1.8" />
+                            </svg>
+                          </button>
+
+                          {isMenuOpen && (
+                            <div
+                              onClick={(e) => e.stopPropagation()}
+                              className="absolute right-0 top-9 z-30 w-48 bg-white rounded-xl border border-slate-200 shadow-lg py-1.5 text-left"
+                            >
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenBuildingMenuId(null);
+                                  handleSelectBuilding(b);
+                                }}
+                                className="w-full px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5 cursor-pointer"
+                              >
+                                <svg className="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                                  />
+                                </svg>
+                                <span>Edit Building</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenBuildingMenuId(null);
+                                  setSelectedBuildingForModal(b);
+                                }}
+                                className="w-full px-3.5 py-2 text-sm text-slate-700 hover:bg-slate-100 flex items-center gap-2.5 cursor-pointer"
+                              >
+                                <svg className="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                  />
+                                </svg>
+                                <span>Building Information</span>
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
 
@@ -818,7 +1087,8 @@ function AdminDashboard({ role = "plus" }) {
                         </span>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
 

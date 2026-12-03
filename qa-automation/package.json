@@ -11,8 +11,8 @@
     "test:webkit": "playwright test --project=webkit",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
-    "test:auth": "playwright test tests/login.spec.js tests/signup.spec.js tests/logout.spec.js",
-    "test:admin": "playwright test tests/manage-users.spec.js tests/role-management.spec.js tests/add-user.spec.js",
+    "test:auth": "playwright test tests/auth.spec.js",
+    "test:admin": "playwright test tests/users.spec.js",
     "test:dashboard": "playwright test tests/role-views.spec.js",
     "test:report": "playwright show-report reports",
     "test:report:excel": "cmd /c start reports/Test_Report.xls"
