@@ -118,8 +118,9 @@ function EditOrganization({
 
   // Phone number limited to 10 digits
   const [phone, setPhone] = useState(
-    (organization?.phloadOrgone || "").replace(/\D/g, "").slice(0, 10)
+    (organization?.phone || "").replace(/\D/g, "").slice(0, 10)
   );
+  const [errors, setErrors] = useState({});
 
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -169,15 +170,51 @@ function EditOrganization({
       setContactName(organization.contactName || "");
       setContactEmail(organization.contactEmail || "");
       setPhone((organization.phone || "").replace(/\D/g, "").slice(0, 10));
+      setErrors({});
       loadOrgBuildings();
     }
   }, [organization?.id, organization?.name]);
+
+  const clearFieldError = (field) => {
+    setErrors((prev) => (prev[field] ? { ...prev, [field]: "" } : prev));
+  };
+
+  const validateField = (field, value) => {
+    const trimmed = (value || "").trim();
+    if (field === "name") {
+      if (!trimmed) return "Organization name is required";
+      if (trimmed.length < 2) return "Organization name must be at least 2 characters";
+    }
+    if (field === "contactEmail" && trimmed) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(trimmed)) {
+        return "Please enter a valid email address (e.g., name@company.com)";
+      }
+    }
+    if (field === "phone" && trimmed && trimmed.length !== 10) {
+      return "Phone number must be exactly 10 digits";
+    }
+    return "";
+  };
+
+  const handleFieldBlur = (field, value) => {
+    const errorMsg = validateField(field, value);
+    setErrors((prev) => ({ ...prev, [field]: errorMsg }));
+  };
 
   // Restrict phone input to numeric and max 10 digits
   const handlePhoneChange = (e) => {
     const numericOnly = e.target.value.replace(/\D/g, "").slice(0, 10);
     setPhone(numericOnly);
+    clearFieldError("phone");
   };
+
+  const getInputClass = (hasError) =>
+    `w-full bg-white border ${
+      hasError
+        ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500"
+        : "border-slate-300 focus:border-blue-600 focus:ring-blue-600"
+    } rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 transition shadow-xs disabled:bg-slate-50 disabled:text-slate-600 disabled:border-slate-200 disabled:cursor-not-allowed`;
 
   // Handle Save (Allowed for Admin and Pro; blocked for Plus)
   const handleSave = async (e) => {
@@ -188,23 +225,14 @@ function EditOrganization({
       return;
     }
 
-    if (!name.trim()) {
-      toast.warning("Organization name cannot be empty");
-      return;
-    }
+    const newErrors = {
+      name: validateField("name", name),
+      contactEmail: validateField("contactEmail", contactEmail),
+      phone: validateField("phone", phone)
+    };
+    setErrors(newErrors);
 
-    // Email validation
-    if (contactEmail.trim()) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(contactEmail.trim())) {
-        toast.warning("Please enter a valid email address (e.g., name@company.com)");
-        return;
-      }
-    }
-
-    // 10-digit Phone validation
-    if (phone.trim() && phone.trim().length !== 10) {
-      toast.warning("Phone number must be exactly 10 digits");
+    if (Object.values(newErrors).some(Boolean)) {
       return;
     }
 
@@ -380,24 +408,33 @@ function EditOrganization({
 
 
       {/* ADDRESS DETAILS SECTION (Image 1)                              */}
-      <form onSubmit={handleSave}>
+      <form onSubmit={handleSave} noValidate>
         <div className="space-y-6">
           {/* Row 1: Organization Name & Specialization */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl">
             {/* Organization Name */}
-            <div className="relative">
-              <label className="absolute -top-2.5 left-3 bg-white px-1.5 text-xs font-medium text-slate-600 z-10">
-                Organization Name <span className="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={name}
-                disabled={isReadOnly}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Organization Name"
-                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition shadow-xs disabled:bg-slate-50 disabled:text-slate-600 disabled:border-slate-200 disabled:cursor-not-allowed"
-                required
-              />
+            <div>
+              <div className="relative">
+                <label className="absolute -top-2.5 left-3 bg-white px-1.5 text-xs font-medium text-slate-600 z-10">
+                  Organization Name <span className="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={name}
+                  disabled={isReadOnly}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    clearFieldError("name");
+                  }}
+                  onBlur={(e) => handleFieldBlur("name", e.target.value)}
+                  placeholder="Organization Name"
+                  className={getInputClass(errors.name)}
+                  required
+                />
+              </div>
+              {errors.name && (
+                <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.name}</p>
+              )}
             </div>
 
             {/* Organization Specialization */}
@@ -554,41 +591,56 @@ function EditOrganization({
             </div>
 
             {/* Contact Email (Validated) */}
-            <div className="relative">
-              <label className="absolute -top-2.5 left-3 bg-white px-1.5 text-xs font-medium text-slate-600 z-10">
-                Contact Email
-              </label>
-              <input
-                type="email"
-                value={contactEmail}
-                disabled={isReadOnly}
-                onChange={(e) => setContactEmail(e.target.value)}
-                placeholder="contact@company.com"
-                maxLength={80}
-                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition shadow-xs disabled:bg-slate-50 disabled:text-slate-600 disabled:border-slate-200 disabled:cursor-not-allowed"
-              />
+            <div>
+              <div className="relative">
+                <label className="absolute -top-2.5 left-3 bg-white px-1.5 text-xs font-medium text-slate-600 z-10">
+                  Contact Email
+                </label>
+                <input
+                  type="email"
+                  value={contactEmail}
+                  disabled={isReadOnly}
+                  onChange={(e) => {
+                    setContactEmail(e.target.value);
+                    clearFieldError("contactEmail");
+                  }}
+                  onBlur={(e) => handleFieldBlur("contactEmail", e.target.value)}
+                  placeholder="contact@company.com"
+                  maxLength={80}
+                  className={getInputClass(errors.contactEmail)}
+                />
+              </div>
+              {errors.contactEmail && (
+                <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.contactEmail}</p>
+              )}
             </div>
 
             {/* Phone Number (Strictly 10 digits) */}
-            <div className="relative">
-              <label className="absolute -top-2.5 left-3 bg-white px-1.5 text-xs font-medium text-slate-600 z-10">
-                Phone Number (10 digits)
-              </label>
-              <input
-                type="tel"
-                value={phone}
-                disabled={isReadOnly}
-                onChange={handlePhoneChange}
-                placeholder="9876543210"
-                maxLength={10}
-                inputMode="numeric"
-                pattern="[0-9]*"
-                className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition shadow-xs disabled:bg-slate-50 disabled:text-slate-600 disabled:border-slate-200 disabled:cursor-not-allowed"
-              />
-              {phone && phone.length > 0 && (
-                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-400">
-                  {phone.length}/10
-                </span>
+            <div>
+              <div className="relative">
+                <label className="absolute -top-2.5 left-3 bg-white px-1.5 text-xs font-medium text-slate-600 z-10">
+                  Phone Number (10 digits)
+                </label>
+                <input
+                  type="tel"
+                  value={phone}
+                  disabled={isReadOnly}
+                  onChange={handlePhoneChange}
+                  onBlur={(e) => handleFieldBlur("phone", e.target.value)}
+                  placeholder="9876543210"
+                  maxLength={10}
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  className={getInputClass(errors.phone)}
+                />
+                {phone && phone.length > 0 && (
+                  <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-400">
+                    {phone.length}/10
+                  </span>
+                )}
+              </div>
+              {errors.phone && (
+                <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.phone}</p>
               )}
             </div>
           </div>

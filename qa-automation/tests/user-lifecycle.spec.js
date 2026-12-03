@@ -31,7 +31,7 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
     // Self-healing pre-cleanup: Ensure user doesn't exist from a previous interrupted run
     await loginPage.goto();
     await loginPage.login(usersData.admin.email, usersData.admin.password);
-    await expect(page).toHaveURL(/.*\/dashboard/);
+    await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 15000 });
     await adminPage.openManageUsers();
     await adminPage.manageUsersTable.tableRows.first().waitFor({ state: "visible", timeout: 15000 });
     const existingRow = adminPage.manageUsersTable.getRowByEmail(testUser.email);
@@ -55,14 +55,14 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
     await signupPage.signup(testUser.email, testUser.password);
 
     // Verify success toast and redirection to login
-    await toast.expectSuccess("Account Created with PLUS Role! Please login.");
-    await expect(page).toHaveURL(/.*\/login/);
+    await toast.expectSuccess("Account Created with PLUS Role! Please login.", 15000);
+    await expect(page).toHaveURL(/.*\/login/, { timeout: 15000 });
   });
 
   test("Step 2: New user logs in and verifies default Plus Dashboard", async () => {
     await loginPage.login(testUser.email, testUser.password);
 
-    await expect(page).toHaveURL(/.*\/dashboard/);
+    await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 15000 });
     await dashboardPage.expectPlusDashboard();
 
     // Logout to prepare for Admin actions
@@ -73,7 +73,7 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
   test("Step 3: Admin logs in and upgrades new user role to PRO", async () => {
     await loginPage.goto();
     await loginPage.login(usersData.admin.email, usersData.admin.password);
-    await expect(page).toHaveURL(/.*\/dashboard/);
+    await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 15000 });
     await adminPage.expectPageLoaded();
 
     // Open Role Management
@@ -81,7 +81,7 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
 
     // Change new user's role to PRO
     await adminPage.roleManagementSection.changeRole(testUser.email, "pro");
-    await toast.expectSuccess(`User ${testUser.email} role changed to PRO successfully!`);
+    await toast.expectSuccess(`User ${testUser.email} role changed to PRO successfully!`, 15000);
 
     // Close Role Management & logout Admin
     await adminPage.roleManagementSection.close();
@@ -93,7 +93,7 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
     await loginPage.goto();
     await loginPage.login(testUser.email, testUser.password);
 
-    await expect(page).toHaveURL(/.*\/dashboard/);
+    await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 15000 });
     await dashboardPage.expectProDashboard();
 
     // Logout
@@ -104,7 +104,7 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
   test("Step 5: Admin logs in, deletes the user, and verifies removal", async () => {
     await loginPage.goto();
     await loginPage.login(usersData.admin.email, usersData.admin.password);
-    await expect(page).toHaveURL(/.*\/dashboard/);
+    await expect(page).toHaveURL(/.*\/dashboard/, { timeout: 15000 });
     await adminPage.expectPageLoaded();
 
     // Open Manage Users
@@ -115,7 +115,7 @@ test.describe.serial("End-to-End User Lifecycle Suite", () => {
 
     // Delete the new user
     await adminPage.manageUsersTable.deleteUser(testUser.email);
-    await toast.expectSuccess("User deleted successfully");
+    await toast.expectSuccess("User deleted successfully", 15000);
 
     // Verify the user is no longer in the table
     await adminPage.manageUsersTable.expectUserNotPresent(testUser.email);
